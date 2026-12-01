@@ -10,8 +10,9 @@
 # required checks.
 #
 # When a release is published, the macOS app job builds the DMG (#44) and
-# attaches it to the release. To rebuild a past release's DMG, run this
-# workflow by hand with its tag.
+# attaches it to the release, and the Homebrew job points the cask in
+# lquainta/homebrew-tap at it (#205). To rebuild a past release's DMG, run
+# this workflow by hand with its tag.
 name: Release
 
 on:
@@ -97,3 +98,55 @@ jobs:
             cat build/dist/RepoHub-*.dmg.sha256
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
+
+  homebrew-tap:
+    name: Homebrew tap
+    needs: [release-please, macos-app]
+    # Runs once the DMG is attached, so the cask never points at a missing file.
+    if: ${{ !cancelled() && needs.macos-app.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read # read the release's checksum file
+    env:
+      TAG: ${{ inputs.tag || needs.release-please.outputs.tag_name }}
+    steps:
+      # HOMEBREW_TAP_DEPLOY_KEY is the private half of a deploy key with write
+      # access to lquainta/homebrew-tap only (#205).
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: lquainta/homebrew-tap
+          ssh-key: ${{ secrets.HOMEBREW_TAP_DEPLOY_KEY }}
+          path: tap
+      - name: Update the cask
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="${TAG#v}"
+          sha256=$(gh release download "$TAG" -R "$GITHUB_REPOSITORY" -p "RepoHub-${version}.dmg.sha256" -O - | awk '{print $1}')
+          if [[ ! "$sha256" =~ ^[0-9a-f]{64}$ ]]; then
+            echo "::error::No valid checksum for RepoHub-${version}.dmg on $TAG"
+            exit 1
+          fi
+
+          cask=tap/Casks/repohub.rb
+          current=$(sed -n 's/^  version "\(.*\)"$/\1/p' "$cask")
+          # Rebuilding an older release's DMG by hand mustn't downgrade the cask.
+          if [[ "$current" != "$version" && "$(printf '%s\n%s\n' "$current" "$version" | sort -V | tail -1)" != "$version" ]]; then
+            echo "Cask is at $current, newer than $version; leaving it alone." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          sed -i -e "s/^  version \".*\"$/  version \"${version}\"/" \
+                 -e "s/^  sha256 \".*\"$/  sha256 \"${sha256}\"/" "$cask"
+          cd tap
+          if git diff --quiet; then
+            echo "Cask already at $version." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "chore: update RepoHub cask to ${version}" \
+            -m "Released in ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/releases/tag/${TAG}"
+          git push
+          echo "Updated [lquainta/homebrew-tap](https://github.com/lquainta/homebrew-tap) to $version." >> "$GITHUB_STEP_SUMMARY"
