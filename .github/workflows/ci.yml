@@ -308,9 +308,12 @@ jobs:
     name: DevContainer
     runs-on: ubuntu-latest
     env:
-      # Compose's bake builder rejects the devcontainer CLI's generated
-      # Dockerfile (outside the build context) without an fs.read entitlement.
-      COMPOSE_BAKE: "false"
+      # Compose builds through buildx bake, which rejects the devcontainer
+      # CLI's generated Dockerfile (in /tmp, outside the build context)
+      # without an fs.read entitlement. Compose no longer honors
+      # COMPOSE_BAKE=false (#207), so turn off bake's filesystem entitlement
+      # check instead. Only this job's throwaway build is affected.
+      BUILDX_BAKE_ENTITLEMENTS_FS: "0"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Build DevContainer and run checks inside it
