@@ -2,6 +2,17 @@
 
 RepoHub is a free download from [GitHub Releases](https://github.com/lquainta/RepoHub/releases). It needs **macOS 15 or later** and runs on Apple silicon and Intel Macs. It also needs `git`. If it's missing, macOS offers to install the Command Line Tools the first time RepoHub runs it.
 
+## Install with Homebrew
+
+```sh
+brew install --cask lquainta/tap/repohub
+```
+
+The cask lives in [lquainta/homebrew-tap](https://github.com/lquainta/homebrew-tap) and installs the same DMG into Applications. You still need to allow the first launch, as described in [First launch](#first-launch).
+
+- **Update:** `brew upgrade --cask repohub`
+- **Uninstall:** `brew uninstall --cask repohub` keeps your data. `brew uninstall --zap --cask repohub` also removes your folders, groups, settings, and GitHub sign-in.
+
 ## Download and install
 
 1. Open the [latest release](https://github.com/lquainta/RepoHub/releases/latest) and download `RepoHub-<version>.dmg`.
@@ -53,5 +64,7 @@ When a release PR from release-please is merged, the **Release** workflow tags t
 - signs the app ad hoc with the hardened runtime and verifies the signature;
 - checks that the app's version matches the tag;
 - packages it with a link to Applications and writes the SHA-256.
+
+Once the DMG is attached, the **Homebrew tap** job commits the new `version` and `sha256` to the cask in [lquainta/homebrew-tap](https://github.com/lquainta/homebrew-tap). It pushes with a deploy key, stored as the `HOMEBREW_TAP_DEPLOY_KEY` secret, that can write to that repository only. Rebuilding an older release's DMG doesn't move the cask back to that version.
 
 To build the same DMG locally, run `make dmg` (output in `build/dist/`). To rebuild a past release's DMG, run the **Release** workflow by hand with its tag (for example `v0.2.0`).

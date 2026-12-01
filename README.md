@@ -25,7 +25,11 @@ Local repository status never leaves your Mac. The backend only stores what's ne
 
 ## Install
 
-Download the DMG from [GitHub Releases](https://github.com/lquainta/RepoHub/releases/latest) and drag RepoHub to Applications. It isn't notarized, so allow it once in **System Settings → Privacy & Security → Open Anyway**. [docs/install.md](docs/install.md) has the details.
+```sh
+brew install --cask lquainta/tap/repohub
+```
+
+Or download the DMG from [GitHub Releases](https://github.com/lquainta/RepoHub/releases/latest) and drag RepoHub to Applications. It isn't notarized, so allow it once in **System Settings → Privacy & Security → Open Anyway**. [docs/install.md](docs/install.md) has the details.
 
 ## Repository layout
 
