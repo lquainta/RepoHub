@@ -1,0 +1,100 @@
+{
+  "fill": {
+    "linear-gradient": [
+      "srgb:0.35294,0.78431,0.98039,1.00000",
+      "srgb:0.10588,0.16471,0.54902,1.00000"
+    ],
+    "orientation": {
+      "start": {
+        "x": 0.1,
+        "y": 0.0
+      },
+      "stop": {
+        "x": 0.9,
+        "y": 1.0
+      }
+    }
+  },
+  "groups": [
+    {
+      "name": "Front card",
+      "layers": [
+        {
+          "name": "front-details",
+          "image-name": "front-details.svg",
+          "glass": false
+        },
+        {
+          "name": "front-card",
+          "image-name": "front-card.svg",
+          "glass": true,
+          "fill-specializations": [
+            {
+              "appearance": "dark",
+              "value": {
+                "solid": "srgb:0.84314,0.86667,0.91765,1.00000"
+              }
+            }
+          ]
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.5
+      },
+      "translucency": {
+        "enabled": false,
+        "value": 0.0
+      }
+    },
+    {
+      "name": "Middle card",
+      "layers": [
+        {
+          "name": "middle-card",
+          "image-name": "middle-card.svg",
+          "glass": true
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.4
+      },
+      "translucency": {
+        "enabled": true,
+        "value": 0.3
+      }
+    },
+    {
+      "name": "Back card",
+      "layers": [
+        {
+          "name": "back-card",
+          "image-name": "back-card.svg",
+          "glass": true,
+          "fill-specializations": [
+            {
+              "appearance": "dark",
+              "value": {
+                "solid": "srgb:0.60000,0.63137,0.70980,0.55000"
+              }
+            }
+          ]
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.3
+      },
+      "translucency": {
+        "enabled": true,
+        "value": 0.5
+      }
+    }
+  ],
+  "supported-platforms": {
+    "squares": [
+      "macOS"
+    ]
+  }
+}

@@ -1,3 +1,5 @@
+<img src="docs/images/app-icon.png" alt="" width="128" align="right">
+
 # RepoHub
 
 [![CI](https://github.com/lquainta/RepoHub/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/lquainta/RepoHub/actions/workflows/ci.yml)
