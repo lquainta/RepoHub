@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.4.0](https://github.com/lquainta/RepoHub/compare/v0.3.0...v0.4.0) (2026-12-02)
+
+
+### Features
+
+* **app:** add an app icon ([#212](https://github.com/lquainta/RepoHub/issues/212)) ([f406eee](https://github.com/lquainta/RepoHub/commit/f406eeebd575bf6cea903097671a40ca919f528b))
+
+
+### Bug Fixes
+
+* **ci:** let the DevContainer build read its generated Dockerfile ([#208](https://github.com/lquainta/RepoHub/issues/208)) ([0ce8e4a](https://github.com/lquainta/RepoHub/commit/0ce8e4afa097e7c2b794254c321eb73141a11555))
+
+
+### CI/CD
+
+* **deps:** bump the actions-minor-and-patch group across 1 directory with 4 updates ([#203](https://github.com/lquainta/RepoHub/issues/203)) ([15baf3a](https://github.com/lquainta/RepoHub/commit/15baf3a99794e3e273c18a311e61fb857f15594c))
+* update the Homebrew cask when a release is published ([#206](https://github.com/lquainta/RepoHub/issues/206)) ([747a11e](https://github.com/lquainta/RepoHub/commit/747a11e3c061c1c018ef53d74871cfdb7ea483a8))
+
 ## [0.3.0](https://github.com/lquainta/RepoHub/compare/v0.2.0...v0.3.0) (2026-11-17)
 
 
