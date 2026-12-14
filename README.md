@@ -1,6 +1,6 @@
-<img src="docs/images/app-icon.png" alt="" width="128" align="right">
-
 # RepoHub
+
+<img src="docs/images/app-icon.png" alt="" width="128" align="right">
 
 [![CI](https://github.com/lquainta/RepoHub/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/lquainta/RepoHub/actions/workflows/ci.yml)
 [![Lint](https://github.com/lquainta/RepoHub/actions/workflows/lint.yml/badge.svg?branch=main)](https://github.com/lquainta/RepoHub/actions/workflows/lint.yml)
@@ -10,6 +10,9 @@
 [![Latest release](https://img.shields.io/github/v/release/lquainta/RepoHub?sort=semver)](https://github.com/lquainta/RepoHub/releases/latest)
 
 A native macOS dashboard for all your local git repositories: status, stale branches, pull requests, and CI at a glance.
+
+<br clear="right">
+<br>
 
 ![RepoHub showing three repositories and the details of one with an untracked file](docs/images/dashboard.png)
 
