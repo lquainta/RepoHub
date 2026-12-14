@@ -42,7 +42,7 @@ jobs:
   linked-issue:
     name: Linked issue
     runs-on: ubuntu-latest
-    # Bot PRs (Dependabot) and release PRs are not tied to an issue
+    # Bot PRs and release PRs are not tied to an issue
     if: >-
       github.event.pull_request.user.type != 'Bot'
       && !startsWith(github.event.pull_request.head.ref, 'release-please--')
