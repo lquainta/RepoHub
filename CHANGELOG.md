@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.4.1](https://github.com/lquainta/RepoHub/compare/v0.4.0...v0.4.1) (2026-12-14)
+
+
+### Documentation
+
+* keep the README logo clear of the heading rule and screenshot ([#214](https://github.com/lquainta/RepoHub/issues/214)) ([84546bb](https://github.com/lquainta/RepoHub/commit/84546bbfcbdb4f66d7015b75137215a916f71389))
+
+
+### CI/CD
+
+* **deps:** bump the actions-minor-and-patch group with 4 updates ([#217](https://github.com/lquainta/RepoHub/issues/217)) ([5719282](https://github.com/lquainta/RepoHub/commit/5719282f0db8e957398f22e4903fa09bd7200649))
+
 ## [0.4.0](https://github.com/lquainta/RepoHub/compare/v0.3.0...v0.4.0) (2026-12-02)
 
 
